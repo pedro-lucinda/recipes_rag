@@ -36,11 +36,12 @@ def get_recipes(request: RecipeRequest):
     return result
 
 @app.get("/ingest")
-def ingest():
-    n_docs = run_indexing_pipeline()
+def ingest(limit: int | None = None):
+    n_docs = run_indexing_pipeline(limit=limit)
     store = ChromaStore()
     return {
         "status": "success",
         "documents_processed": n_docs,
+        "limit": limit,
         "collection_count": store.count(),
     }

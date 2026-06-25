@@ -2,8 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 
-_REPO_ROOT = Path(__file__).resolve().parents[1]
+_APP_ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_recipes():
-    return pd.read_csv(_REPO_ROOT / "app" / "data" / "raw" / "recipes_ingredients.csv")
+    return pd.read_csv(_APP_ROOT / "data" / "raw" / "recipes_ingredients.csv")

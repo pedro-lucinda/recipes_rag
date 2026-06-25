@@ -4,7 +4,7 @@ from app.indexing.chroma_store import ChromaStore
 from app.indexing.indexer import Indexer
 
 def run_indexing_pipeline(
-    limit: int = None,
+    limit: int | None = None,
     batch_size: int = 100
 ):
     docs = run_ingestion_pipeline(limit=limit)

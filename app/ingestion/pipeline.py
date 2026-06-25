@@ -8,10 +8,10 @@ Ingest recipes into a list of documents.
 Example:
     run_ingestion_pipeline(limit=10) -> [Document(page_content="Recipe: Chicken Fried Rice\nDescription: A delicious fried rice with chicken\nTags: Chicken, Rice", metadata={"ingredients": ["chicken", "rice"], "tags": ["chicken", "rice"], "name": "chicken fried rice", "ingredients_raw": ["Chicken", "Rice"], "steps": ["step1", "step2"], "servings": 0, "serving_size": ""}), Document(page_content="Recipe: Chicken Fried Rice\nDescription: A delicious fried rice with chicken\nTags: Chicken, Rice", metadata={"ingredients": ["chicken", "rice"], "tags": ["chicken", "rice"], "name": "chicken fried rice", "ingredients_raw": ["Chicken", "Rice"], "steps": ["step1", "step2"], "servings": 0, "serving_size": ""})]
 """
-def run_ingestion_pipeline(limit: int = None) -> list[tuple[str, dict]]:
+def run_ingestion_pipeline(limit: int | None = None) -> list[tuple[str, dict]]:
     df = load_recipes()
-    # if limit:
-    #     df = df.head(limit)
+    if limit is not None:
+        df = df.head(limit)
     
     documents = []
 

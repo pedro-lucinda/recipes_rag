@@ -45,7 +45,10 @@ uv run fastapi dev main.py
 
    ```http
    GET /ingest
+   GET /ingest?limit=100
    ```
+
+   Omit `limit` to index the full CSV. Pass `limit` to cap how many recipes are embedded (useful for local testing).
 
    Response includes `documents_processed` and `collection_count`.
 
